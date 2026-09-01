@@ -26,8 +26,7 @@ export const validacionRegistro = [
   body('cuit')
     .trim()
     .notEmpty().withMessage('El CUIT es obligatorio.')
-    // Antes la segunda alternativa no tenía '^', por lo que algo como "hola12345678901" pasaba la validación
-    .matches(/^(\d{2}-\d{8}-\d{1}|\d{11})$/).withMessage('Formato de CUIT inválido (ej: 20-12345678-9 o 20123456789).'),
+    .matches(/^\d{2}-\d{8}-\d{1}$|\d{11}$/).withMessage('Formato de CUIT inválido (ej: 20-12345678-9 o 20123456789).'),
 
   body('email')
     .trim()
@@ -54,45 +53,6 @@ export const validacionRegistro = [
   body('categoria')
     .optional() // Es opcional porque el controlador le pone 'adherente' por defecto si no lo envían
     .isIn(['activo', 'adherente', 'padrino']).withMessage('La categoría no es válida.'),
-  // 4. Datos Institucionales y Comerciales
-  body('rubro')
-    .notEmpty().withMessage('El rubro es obligatorio.')
-    .isIn(['Comercio', 'Industria', 'Servicios', 'Agropecuario', 'Otro']).withMessage('El rubro seleccionado no es válido.'),
-
-  body('actividad')
-    .optional() 
-    .isString().withMessage('La actividad debe ser texto.')
-    .trim(),
-
-  body('tamano_empresa')
-    .optional() 
-    .isIn(['Micro', 'Pequena', 'Mediana']).withMessage('El tamaño de empresa no es válido.'),
-
-  validarResultado
-];
-
-// ==========================================
-// Reglas para solicitar la recuperación (paso 1: pedir el mail)
-// ==========================================
-export const validacionSolicitudRecuperacion = [
-  body('email')
-    .trim()
-    .notEmpty().withMessage('El correo electrónico es obligatorio.')
-    .isEmail().withMessage('Debe proporcionar un correo electrónico válido.')
-    .normalizeEmail(),
-
-  validarResultado
-];
-
-// ==========================================
-// Reglas para restablecer la contraseña (paso 2: la nueva contraseña)
-// ==========================================
-export const validacionNuevaPassword = [
-  body('password')
-    .notEmpty().withMessage('La contraseña es obligatoria.')
-    .isLength({ min: 8 }).withMessage('La contraseña debe tener al menos 8 caracteres.')
-    .matches(/\d/).withMessage('La contraseña debe contener al menos un número.')
-    .matches(/[A-Z]/).withMessage('La contraseña debe contener al menos una letra mayúscula.'),
 
   validarResultado
 ];
