@@ -5,25 +5,20 @@ import { useBloquearScroll } from "@/shared/hooks/useBloquearScroll";
 import { actualizarMisDatosContacto } from "@/services/socioServices";
 import { validarTelefono } from "../../utils/contacto";
 
-/** Edita teléfono y localidad (PUT /auth/perfil). Renderizar solo cuando está abierto: {abierto && <ContactoModal … />} */
+/** Edita el teléfono de contacto (PUT /auth/perfil). Renderizar solo cuando está abierto: {abierto && <ContactoModal … />} */
 export default function ContactoModal({ usuario, onGuardado, onClose }) {
-  const [contacto, setContacto] = useState({
-    telefono: usuario.telefono || "",
-    localidad: usuario.localidad || "",
-  });
+  const [telefono, setTelefono] = useState(usuario.telefono || "");
   const [error, setError] = useState("");
   const [guardando, setGuardando] = useState(false);
   useBloquearScroll();
 
-  const cambiar = (campo) => (e) =>
-    setContacto((actual) => ({ ...actual, [campo]: e.target.value }));
   const cerrar = () => !guardando && onClose();
 
   const guardar = async (e) => {
     e.preventDefault();
     const datos = {
-      telefono: contacto.telefono.trim(),
-      localidad: contacto.localidad.trim() || usuario.localidad || "",
+      telefono: telefono.trim(),
+      localidad: usuario.localidad || "",
     };
     const invalido = validarTelefono(datos.telefono);
     if (invalido) return setError(invalido);
@@ -37,7 +32,7 @@ export default function ContactoModal({ usuario, onGuardado, onClose }) {
       return setError(resultado.mensaje || "No se pudieron guardar los cambios.");
     }
     onGuardado(resultado.data || datos);
-    toast.success("Datos de contacto actualizados.");
+    toast.success("Teléfono actualizado.");
     onClose();
   };
 
@@ -50,7 +45,7 @@ export default function ContactoModal({ usuario, onGuardado, onClose }) {
         className="animacion-modal w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
         role="dialog"
         aria-modal="true"
-        aria-label="Modificar datos de contacto"
+        aria-label="Modificar teléfono de contacto"
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
           <div className="flex items-center gap-3">
@@ -76,7 +71,7 @@ export default function ContactoModal({ usuario, onGuardado, onClose }) {
 
         <form onSubmit={guardar} noValidate className="mt-5 flex flex-col gap-4">
           <p className="text-sm leading-relaxed text-slate-600">
-            Podés actualizar tu teléfono y localidad. Para cambiar el correo electrónico (con el que iniciás sesión), solicitalo a la administración.
+            Podés actualizar tu teléfono de contacto. Para cambiar el correo electrónico (con el que iniciás sesión), solicitalo a la administración.
           </p>
 
           <div>
@@ -87,21 +82,8 @@ export default function ContactoModal({ usuario, onGuardado, onClose }) {
               type="tel"
               autoComplete="tel"
               maxLength={20}
-              value={contacto.telefono}
-              onChange={cambiar("telefono")}
-              className="w-full rounded-xl border border-slate-200 bg-surface/60 px-3.5 py-2.5 text-sm font-medium text-navy outline-none transition-colors focus:border-primary focus:bg-white"
-            />
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Localidad
-            </label>
-            <input
-              type="text"
-              maxLength={100}
-              value={contacto.localidad}
-              onChange={cambiar("localidad")}
+              value={telefono}
+              onChange={(e) => setTelefono(e.target.value)}
               className="w-full rounded-xl border border-slate-200 bg-surface/60 px-3.5 py-2.5 text-sm font-medium text-navy outline-none transition-colors focus:border-primary focus:bg-white"
             />
           </div>

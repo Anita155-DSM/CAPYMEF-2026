@@ -104,7 +104,7 @@ export function useEventosSocio() {
    * Inscripción o cancelación de inscripción para el socio logueado.
    */
   const gestionarInscripcion = async (eventoObjetivo) => {
-    const ev = eventoObjetivo || seleccionado;
+    const ev = eventoObjetivo?.id ? eventoObjetivo : seleccionado;
     if (!ev || procesando) return;
 
     setProcesando(true);
@@ -138,7 +138,7 @@ export function useEventosSocio() {
    * Descarga segura del certificado en PDF.
    */
   const descargarCertificado = async (eventoObjetivo) => {
-    const ev = eventoObjetivo || seleccionado;
+    const ev = eventoObjetivo?.id ? eventoObjetivo : seleccionado;
     if (!ev || procesando) return;
     if (!idValido(ev.id)) return toast.error("Evento no válido.");
 

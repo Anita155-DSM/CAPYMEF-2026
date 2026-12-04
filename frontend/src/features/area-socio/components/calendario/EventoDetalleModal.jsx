@@ -301,7 +301,7 @@ export default function EventoDetalleModal({
               <button
                 type="button"
                 disabled={procesando}
-                onClick={onCertificado}
+                onClick={() => onCertificado(evento)}
                 className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-2 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:opacity-60"
               >
                 {procesando ? "Descargando..." : "Descargar certificado"} <FaDownload />
@@ -321,7 +321,7 @@ export default function EventoDetalleModal({
               <button
                 type="button"
                 disabled={procesando}
-                onClick={onInscripcion}
+                onClick={() => onInscripcion(evento)}
                 className={`inline-flex items-center gap-2 rounded-lg px-5 py-2 text-sm font-bold shadow-sm transition-colors ${
                   evento.yaInscripto
                     ? "border border-red-300 bg-white text-red-600 hover:bg-red-50"

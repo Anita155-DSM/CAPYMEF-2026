@@ -7,12 +7,14 @@ import NosotrosSection from "../components/NosotrosSection";
 import BeneficiosSection from "../components/BeneficiosSection";
 import InformacionSection from "../components/InformacionSection";
 import VinculacionSection from "../components/VinculacionSection";
+import { ScrollProgressBar } from "../components/MotionReveal";
 
 export default function LandingPage() {
   const { noticias, cargando } = useNoticiasPublicas();
 
   return (
     <>
+      <ScrollProgressBar />
       <header>
         <NavbarPublico />
       </header>
@@ -26,7 +28,7 @@ export default function LandingPage() {
         <VinculacionSection />
       </main>
 
-      <footer className="bg-sidebar pt-5">
+      <footer className="bg-[#173E63]">
         <Footer />
       </footer>
     </>

@@ -1,4 +1,5 @@
 import { createPortal } from "react-dom";
+import { FaEnvelope, FaLocationDot, FaPhone } from "react-icons/fa6";
 import { useBloquearScroll } from "@/shared/hooks/useBloquearScroll";
 import { contacto } from "../data/contacto";
 
@@ -29,9 +30,24 @@ export default function ComoAsociarseModal({ onClose }) {
           <p className="pt-2">Nuestras vías de contacto:</p>
           <div className="flex flex-col lg:flex-row gap-5">
             <ul className="space-y-3 flex-1">
-              <li>📍 Dirección: {contacto.direccion}</li>
-              <li>📱 Tel: {contacto.telefono}</li>
-              <li>✉️ Correo: {contacto.correo}</li>
+              <li className="flex items-start gap-3">
+                <FaLocationDot className="mt-1.5 shrink-0 text-primary" />
+                <span>
+                  <strong className="font-semibold text-navy">Dirección:</strong> {contacto.direccion}
+                </span>
+              </li>
+              <li className="flex items-center gap-3">
+                <FaPhone className="shrink-0 text-primary" />
+                <span>
+                  <strong className="font-semibold text-navy">Tel:</strong> {contacto.telefono}
+                </span>
+              </li>
+              <li className="flex items-center gap-3">
+                <FaEnvelope className="shrink-0 text-primary" />
+                <span>
+                  <strong className="font-semibold text-navy">Correo:</strong> {contacto.correo}
+                </span>
+              </li>
             </ul>
             <iframe
               title="Ubicación de CAPYMEF"

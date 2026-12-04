@@ -5,13 +5,8 @@ import {
   FaCircleCheck,
   FaCircleInfo,
   FaCircleXmark,
-  FaFileCsv,
 } from "react-icons/fa6";
-import { toast } from "sonner";
-import {
-  exportarPadronVotantesCsv,
-  obtenerPadronVotantesAdmin,
-} from "@/services/adminServices";
+import { obtenerPadronVotantesAdmin } from "@/services/adminServices";
 import { fechaHoyArgentina, formatearFecha } from "@/shared/utils/fechas";
 
 const ESTILO_CATEGORIA = {
@@ -21,8 +16,7 @@ const ESTILO_CATEGORIA = {
   honorario: "bg-indigo-50 text-indigo-700 border-indigo-200",
 };
 
-export default function PadronVotantesSection() {
-  const [fechaCorte, setFechaCorte] = useState(() => fechaHoyArgentina());
+export default function PadronVotantesSection({ fechaCorte, onCambiarFechaCorte }) {
   const [padron, setPadron] = useState({
     fechaCorte: "",
     totalHabilitados: 0,
@@ -30,7 +24,6 @@ export default function PadronVotantesSection() {
     noHabilitados: [],
   });
   const [cargando, setCargando] = useState(true);
-  const [descargando, setDescargando] = useState(false);
   const [error, setError] = useState("");
 
   const cargarPadron = useCallback(async (fecha) => {
@@ -54,18 +47,6 @@ export default function PadronVotantesSection() {
   useEffect(() => {
     cargarPadron(fechaCorte);
   }, [fechaCorte, cargarPadron]);
-
-  const descargarCsv = async () => {
-    setDescargando(true);
-    const res = await exportarPadronVotantesCsv(fechaCorte);
-    setDescargando(false);
-
-    if (!res.exito) {
-      toast.error(res.mensaje || "No se pudo descargar el padrón en CSV.");
-      return;
-    }
-    toast.success("Padrón de votantes descargado en CSV.");
-  };
 
   const { habilitados, noHabilitados } = padron;
 
@@ -100,12 +81,12 @@ export default function PadronVotantesSection() {
                   id="fecha-corte-asamblea"
                   type="date"
                   value={fechaCorte}
-                  onChange={(e) => setFechaCorte(e.target.value)}
+                  onChange={(e) => onCambiarFechaCorte(e.target.value)}
                   className="rounded-xl border border-slate-200 bg-surface/60 px-3.5 py-2 text-xs font-semibold text-navy tabular-nums transition-colors focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/15 sm:text-sm"
                 />
                 <button
                   type="button"
-                  onClick={() => setFechaCorte(fechaHoyArgentina())}
+                  onClick={() => onCambiarFechaCorte(fechaHoyArgentina())}
                   className="cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition-colors hover:border-primary/30 hover:bg-surface-blue hover:text-primary"
                   title="Restablecer a la fecha de hoy"
                 >
@@ -113,16 +94,6 @@ export default function PadronVotantesSection() {
                 </button>
               </div>
             </div>
-
-            <button
-              type="button"
-              onClick={descargarCsv}
-              disabled={cargando || descargando || Boolean(error)}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#107c41] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#0c5e31] disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
-            >
-              <FaFileCsv className="text-sm" />
-              {descargando ? "Descargando..." : "Descargar padrón"}
-            </button>
           </div>
         </div>
 

@@ -21,7 +21,6 @@ export default function FinanzasPage() {
     limpiar,
     opcionesPeriodo,
     resumen,
-    filtradas,
     visibles,
     pagina,
     totalPaginas,
@@ -67,11 +66,6 @@ export default function FinanzasPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-xl border border-primary/20 bg-white/90 px-3.5 py-2 text-xs font-semibold text-navy shadow-2xs sm:text-sm">
-              Mostrando: <strong className="text-primary tabular-nums">{filtradas.length}</strong> de{" "}
-              <strong className="tabular-nums">{cuotas.length}</strong>
-            </span>
-
             {pagosSinConfirmar.length > 0 && (
               <button
                 type="button"

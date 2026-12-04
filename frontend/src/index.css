@@ -75,7 +75,7 @@ select {
   /* Empieza invisible */
   height: 3px;
   /* Grosor de la línea */
-  background-color: -primary;
+  background-color: var(--color-primary);
   /* Color azul de CAPyMEF */
   transition: width 0.5s ease;
   /* Acá están los 500ms (medio segundo) */
@@ -88,7 +88,7 @@ select {
 }
 
 .group:hover .titulo-animado {
-  color: -primary;
+  color: var(--color-primary);
   /* El texto se vuelve azul */
 }
 
@@ -139,7 +139,24 @@ select {
   transition-delay: 0.17s;
 }
 
+@keyframes hero-ken-burns {
+  0% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.hero-slide-active {
+  animation: hero-ken-burns 6.5s ease-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
+
+  .hero-slide-active {
+    animation: none;
+  }
 
   .noticia-reveal {
     opacity: 1;
