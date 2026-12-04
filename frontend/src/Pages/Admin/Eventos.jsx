@@ -139,58 +139,60 @@ export default function EventosAdmin() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 self-start lg:self-end">
-            {/* Selector segmentado de vista (Calendario | Listado) igual que en Socio */}
-            <div
-              className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-white p-1 shadow-2xs ring-1 ring-slate-200/80"
-              role="group"
-              aria-label="Cambiar vista"
-            >
-              <button
-                type="button"
-                onClick={() => setVista("calendario")}
-                className={claseVista(vista === "calendario")}
-                title="Ver calendario mensual"
-              >
-                <FaCalendarDays /> Calendario
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setVista("tarjetas")}
-                className={claseVista(vista === "tarjetas")}
-                title="Ver listado de eventos"
-              >
-                <FaListUl /> Listado
-              </button>
-            </div>
-
+          <div className="flex flex-col items-start gap-2.5 self-start lg:items-end lg:self-end shrink-0">
             {eventoSeleccionado && (
-              <>
+              <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => setEventoInscriptos(eventoSeleccionado)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-primary/25 bg-white px-4 py-2.5 text-xs font-semibold text-primary shadow-2xs transition-colors hover:bg-surface-blue sm:text-sm"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-primary/25 bg-white px-4 py-2 text-xs font-semibold text-primary shadow-2xs transition-colors hover:bg-surface-blue sm:text-sm"
                 >
                   <FaUsers /> Inscriptos
                 </button>
                 <button
                   type="button"
                   onClick={() => abrirEditar(eventoSeleccionado)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-primary/25 bg-white px-4 py-2.5 text-xs font-semibold text-primary shadow-2xs transition-colors hover:bg-surface-blue sm:text-sm"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-primary/25 bg-white px-4 py-2 text-xs font-semibold text-primary shadow-2xs transition-colors hover:bg-surface-blue sm:text-sm"
                 >
                   <FaPenToSquare /> Editar evento
                 </button>
-              </>
+              </div>
             )}
 
-            <button
-              type="button"
-              onClick={() => abrirCrear(fechaSeleccionada)}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-primary-dark sm:text-sm"
-            >
-              <FaPlus /> Crear evento
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              {/* Selector segmentado de vista (Calendario | Listado) igual que en Socio */}
+              <div
+                className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-white p-1 shadow-2xs ring-1 ring-slate-200/80"
+                role="group"
+                aria-label="Cambiar vista"
+              >
+                <button
+                  type="button"
+                  onClick={() => setVista("calendario")}
+                  className={claseVista(vista === "calendario")}
+                  title="Ver calendario mensual"
+                >
+                  <FaCalendarDays /> Calendario
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setVista("tarjetas")}
+                  className={claseVista(vista === "tarjetas")}
+                  title="Ver listado de eventos"
+                >
+                  <FaListUl /> Listado
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => abrirCrear(fechaSeleccionada)}
+                className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-primary-dark sm:text-sm"
+              >
+                <FaPlus /> Crear evento
+              </button>
+            </div>
           </div>
         </div>
       </header>

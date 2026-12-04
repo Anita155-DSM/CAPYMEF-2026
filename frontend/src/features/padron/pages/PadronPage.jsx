@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
-  FaCheckToSlot,
+  FaFileCsv,
   FaFileExcel,
   FaPenToSquare,
   FaTriangleExclamation,
   FaUserGroup,
 } from "react-icons/fa6";
 import { toast } from "sonner";
+import { exportarPadronVotantesCsv } from "@/services/adminServices";
+import { fechaHoyArgentina } from "@/shared/utils/fechas";
 import Paginacion from "@/shared/ui/Paginacion";
 import BuscadorSocios from "../components/BuscadorSocios";
 import TablaSocios from "../components/TablaSocios";
@@ -42,11 +44,6 @@ const claseFiltroEstado = (activo) =>
       : "border border-slate-200 bg-white text-slate-600 hover:border-primary/30 hover:bg-surface-blue hover:text-navy"
   }`;
 
-const claseVista = (activo) =>
-  `inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-    activo ? "bg-sidebar text-white shadow-2xs" : "text-slate-600 hover:text-navy"
-  }`;
-
 export default function PadronPage({ vistaInicial = "general" }) {
   const [searchParams] = useSearchParams();
   const vistaParam = searchParams.get("vista");
@@ -63,6 +60,20 @@ export default function PadronPage({ vistaInicial = "general" }) {
   const [socioAEditar, setSocioAEditar] = useState(null);
   const [filtroEstado, setFiltroEstado] = useState("todos"); // "todos" | "aprobado" | "inactivo" | "mora"
   const [pagina, setPagina] = useState(1);
+  const [fechaCorte, setFechaCorte] = useState(() => fechaHoyArgentina());
+  const [descargandoCsv, setDescargandoCsv] = useState(false);
+
+  const descargarPadronCsv = async () => {
+    setDescargandoCsv(true);
+    const res = await exportarPadronVotantesCsv(fechaCorte);
+    setDescargandoCsv(false);
+
+    if (!res.exito) {
+      toast.error(res.mensaje || "No se pudo descargar el padrón en CSV.");
+      return;
+    }
+    toast.success("Padrón de votantes descargado en CSV.");
+  };
 
   const { filtros, dispatch, filtrados: filtradosBuscador, opciones } = useBuscador(usuarios);
 
@@ -201,38 +212,28 @@ export default function PadronPage({ vistaInicial = "general" }) {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 self-start lg:self-end">
-            {/* Selector segmentado: Nómina general | Padrón de votantes */}
-            <div
-              className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-white p-1 shadow-2xs ring-1 ring-slate-200/80"
-              role="group"
-              aria-label="Cambiar vista del padrón"
-            >
+          {esVotantes ? (
+            <div className="flex flex-wrap items-center gap-3 self-start lg:self-end">
               <button
                 type="button"
-                onClick={() => setVista("general")}
-                className={claseVista(!esVotantes)}
+                onClick={descargarPadronCsv}
+                disabled={descargandoCsv || !fechaCorte}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#107c41] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#0c5e31] disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
               >
-                <FaUserGroup /> Nómina general
-              </button>
-              <button
-                type="button"
-                onClick={() => setVista("votantes")}
-                className={claseVista(esVotantes)}
-              >
-                <FaCheckToSlot /> Padrón de votantes
+                <FaFileCsv className="text-sm" />
+                {descargandoCsv ? "Descargando..." : "Descargar padrón"}
               </button>
             </div>
+          ) : (
+            <div className="flex flex-wrap items-center gap-3 self-start lg:self-end">
+              {!cargando && (
+                <span className="inline-flex items-center gap-2 rounded-xl border border-primary/20 bg-white px-3.5 py-2 text-xs font-semibold text-navy shadow-2xs sm:text-sm">
+                  <FaUserGroup className="text-primary" />
+                  Total:{" "}
+                  <strong className="font-bold text-primary tabular-nums">{filtrados.length}</strong>
+                </span>
+              )}
 
-            {!esVotantes && !cargando && (
-              <span className="inline-flex items-center gap-2 rounded-xl border border-primary/20 bg-white px-3.5 py-2 text-xs font-semibold text-navy shadow-2xs sm:text-sm">
-                <FaUserGroup className="text-primary" />
-                Total:{" "}
-                <strong className="font-bold text-primary tabular-nums">{filtrados.length}</strong>
-              </span>
-            )}
-
-            {!esVotantes && (
               <button
                 type="button"
                 onClick={exportar}
@@ -242,13 +243,13 @@ export default function PadronPage({ vistaInicial = "general" }) {
                 <FaFileExcel className="text-sm" />
                 Exportar a Excel
               </button>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </header>
 
       {esVotantes ? (
-        <PadronVotantesSection />
+        <PadronVotantesSection fechaCorte={fechaCorte} onCambiarFechaCorte={setFechaCorte} />
       ) : cargando ? (
         <div className="rounded-none border border-slate-200/90 bg-white py-16 text-center shadow-xs">
           <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-sidebar border-t-transparent" />

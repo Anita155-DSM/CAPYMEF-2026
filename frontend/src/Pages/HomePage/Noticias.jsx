@@ -2,10 +2,8 @@ import { useEffect, useState } from "react";
 import Footer from "@/layouts/components/Footer";
 import NavbarPublico from "@/layouts/components/NavbarPublico";
 import NoticiaModal from "@/features/noticias/components/NoticiaModal";
-import { formatearFecha } from "@/shared/utils/fechas";
+import NoticiaHomeCard from "@/features/landing/components/NoticiaHomeCard";
 import { obtenerNoticiasPublicas } from "../../services/noticiasService";
-import logo from "@/assets/img/logo.png";
-import { urlImagen } from "@/shared/utils/imagenes";
 
 const NOTICIAS_POR_PAGINA = 6;
 
@@ -103,49 +101,15 @@ export default function NoticiasPublicas() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {noticiasVisibles.map((noticia, index) => (
-                <article
+                <div
                   key={noticia.id}
-                  onClick={() => setNoticiaSeleccionada(noticia)}
-                  className={`noticia-reveal noticia-reveal-delay-${(index % 3) + 1} bg-white rounded-2xl overflow-hidden flex flex-col shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl cursor-pointer group`}
+                  className={`noticia-reveal noticia-reveal-delay-${(index % 3) + 1} flex`}
                 >
-                  {/* Imagen y Etiqueta */}
-                  <div className="h-56 relative overflow-hidden bg-gray-100">
-                    {noticia.categoria && (
-                      <span className="absolute top-4 left-4 bg-surface text-[#1b4f7a] text-xs font-bold px-3 py-1.5 rounded-full z-10 shadow-sm uppercase tracking-wide flex items-center gap-1.5">
-                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        {noticia.categoria}
-                      </span>
-                    )}
-                   <img
-                      src={urlImagen(noticia.imagenUrl) ?? logo}
-                      alt={noticia.titulo}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-
-                  {/* Cuerpo de la Tarjeta */}
-                  <div className="p-6 md:p-8 flex flex-col flex-1 bg-white">
-                    <div className="flex items-center gap-2 mb-3 text-[#1b4f7a]">
-                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                      <span className="text-[11px] font-semibold uppercase tracking-wider">
-                        {formatearFecha(noticia.fechaPublicacion)}
-                      </span>
-                    </div>
-
-                    <h3 className="text-lg font-bold mb-4 leading-snug text-[#153448] group-hover:text-[#1b4f7a] transition-colors line-clamp-2">
-                      {noticia.titulo}
-                    </h3>
-
-                    <p className="text-gray-500 text-sm mb-6 flex-grow leading-relaxed line-clamp-3">
-                      {noticia.subtitulo || noticia.resumen}
-                    </p>
-
-                    {/* Botón sutil con "Leer más" */}
-                    <div className="mt-auto flex items-center text-[#1b4f7a] font-bold text-sm bg-surface w-max px-4 py-2 rounded-lg transition-colors group-hover:bg-[#1b4f7a] group-hover:text-white">
-                      Leer más <span className="ml-2 transform transition-transform group-hover:translate-x-1">&rarr;</span>
-                    </div>
-                  </div>
-                </article>
+                  <NoticiaHomeCard
+                    noticia={noticia}
+                    onClick={() => setNoticiaSeleccionada(noticia)}
+                  />
+                </div>
               ))}
             </div>
           )}

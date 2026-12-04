@@ -27,8 +27,12 @@ export default function NoticiaHomeCard({ noticia, onClick }) {
       role="button"
       tabIndex={0}
       aria-label={`Leer la noticia: ${noticia.titulo}`}
-      className="group flex flex-col overflow-hidden rounded-none border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar cursor-pointer"
+      className="group relative flex w-full flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-xl hover:shadow-navy/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sidebar cursor-pointer"
     >
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-1 origin-left scale-x-0 bg-linear-to-r from-primary to-teal transition-transform duration-300 group-hover:scale-x-100"
+        aria-hidden="true"
+      />
       {/* Cabecera con imagen o degradado institucional con logo */}
       <div className="relative h-48 w-full overflow-hidden bg-gray-100">
         {imagen ? (
