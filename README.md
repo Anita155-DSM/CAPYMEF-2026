@@ -165,3 +165,4 @@ El sistema se desarrolló para la Cámara de Pequeñas y Medianas Empresas de Fo
 
 - [backend/PRUEBAS-DE-SEGURIDAD.md](backend/PRUEBAS-DE-SEGURIDAD.md)
 - [backend/docs/dependencias-seguridad.md](backend/docs/dependencias-seguridad.md)
+- https://miro.com/app/board/uXjVHRcF_DE=/?share_link_id=684829229218
