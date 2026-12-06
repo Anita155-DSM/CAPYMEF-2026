@@ -116,6 +116,16 @@ Se ejecutan en hora argentina:
 
 Los tres procesos se pueden lanzar a mano desde el panel de administración, en Finanzas → Tarifas y período.
 
+## Equipo
+
+El sistema se desarrolló para la Cámara de Pequeñas y Medianas Empresas de Formosa como trabajo final de la Tecnicatura Superior en Desarrollo de Software Multiplataforma (Instituto Politécnico Formosa).
+
+| Integrante | Rol |
+|---|---|
+| [Anahí Pérez](https://github.com/Anita155-DSM) | Backend y base de datos |
+| Eric Fariña | Frontend |
+| Kiara Jarzinski | Frontend |
+
 ## Documentación adicional
 
 - [backend/PRUEBAS-DE-SEGURIDAD.md](backend/PRUEBAS-DE-SEGURIDAD.md)
