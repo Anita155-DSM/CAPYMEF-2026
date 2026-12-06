@@ -3,3 +3,6 @@ node_modules
 .env
 /.env
 uploads/
+
+# PDFs de prueba descargados a mano (comprobantes, certificados, recibos de Mercado Pago)
+/*.pdf
