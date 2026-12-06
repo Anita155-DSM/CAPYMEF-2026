@@ -2,6 +2,16 @@
 
 Sistema de gestión de la **Cámara de Pequeñas y Medianas Empresas de Formosa (CAPYMEF)**: sitio público, registro y padrón de socios, cuotas mensuales con pago por Mercado Pago, eventos, noticias y finanzas.
 
+## Destacados del backend
+
+- **1453 tests en 64 archivos** con Vitest y Supertest, sobre una base SQLite en memoria. Los tests nunca tocan la base real ni envían mails.
+- **Webhook de Mercado Pago con firma HMAC-SHA256**, comparada en tiempo constante. Antes de acreditar una cuota se consulta el pago real a Mercado Pago y se verifica que esté aprobado, que sea en pesos, que el monto sea exacto y que corresponda a esa cuota.
+- **Archivos privados en Cloudinary**: las constancias del registro y los comprobantes de gastos se suben como privados y solo se abren con una URL firmada que vence en pocos minutos.
+- **Login protegido**: bloqueo temporal por intentos fallidos, registrado en la auditoría y avisado a los administradores; rate limiting por IP y por cuenta; tiempo de respuesta parejo, exista o no la cuenta.
+- **Protección contra SSRF** al descargar los logos externos de los certificados: solo se aceptan dominios que resuelven a IPs públicas, y el control se hace en la misma resolución de DNS que usa la conexión.
+- **Tareas programadas** en hora argentina: generación de cuotas el día 1, recordatorio por mail el día 7 y control diario de mora. Con 3 cuotas vencidas, un socio activo pasa a adherente, y vuelve a activo cuando se pone al día.
+- **Cupos seguros ante inscripciones simultáneas**: la inscripción a un evento corre dentro de una transacción que bloquea la fila del evento, así que nunca se supera el cupo.
+
 ## Tecnologías
 
 | Parte | Stack |
