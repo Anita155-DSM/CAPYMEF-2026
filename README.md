@@ -155,6 +155,12 @@ Los tres procesos se pueden lanzar a mano desde el panel de administración, en 
 
 El sistema se desarrolló para la Cámara de Pequeñas y Medianas Empresas de Formosa como trabajo final de la Tecnicatura Superior en Desarrollo de Software Multiplataforma (Instituto Politécnico Formosa).
 
+## Cómo lo desarrollé (backend)
+
+El proyecto empezó con el relevamiento: entrevisté a las autoridades de la Cámara y, a partir de sus respuestas, definimos los requisitos y el documento base del sistema. Con eso decidí la arquitectura del backend: API REST con Express, base de datos relacional en PostgreSQL y Sequelize como ORM, autenticación con JWT y control de acceso por roles.
+
+Para el desarrollo usé Claude como asistente: me ayudó a planificar cada tarea, a diagnosticar errores y a revisar el diseño de seguridad, y Claude Code implementó los cambios que yo pedía, de a una tarea por vez. Cada cambio lo revisé yo antes de entrarlo al repo, con tests automáticos y mutation testing para comprobar que cada prueba detectara errores reales. Las decisiones de negocio (categorías, mora, padrón de votantes, pagos) salieron de lo que pidió la Cámara.
+
 | Integrante | Rol |
 |---|---|
 | [Anahí Pérez](https://github.com/Anita155-DSM) | Backend y base de datos |
