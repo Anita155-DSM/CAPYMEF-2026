@@ -12,6 +12,20 @@ Sistema de gestión de la **Cámara de Pequeñas y Medianas Empresas de Formosa 
 - **Tareas programadas** en hora argentina: generación de cuotas el día 1, recordatorio por mail el día 7 y control diario de mora. Con 3 cuotas vencidas, un socio activo pasa a adherente, y vuelve a activo cuando se pone al día.
 - **Cupos seguros ante inscripciones simultáneas**: la inscripción a un evento corre dentro de una transacción que bloquea la fila del evento, así que nunca se supera el cupo.
 
+## Capturas
+
+**Panel de administración**
+
+![Panel de administración](docs/capturas/panel-admin.png)
+
+**Pago de cuota con Mercado Pago**
+
+![Pago de cuota](docs/capturas/pago.png)
+
+**Constancia**
+
+![Constancia](docs/capturas/constancia.png)
+
 ## Tecnologías
 
 | Parte | Stack |
