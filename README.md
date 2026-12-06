@@ -18,6 +18,10 @@ Sistema de gestión de la **Cámara de Pequeñas y Medianas Empresas de Formosa 
 
 ![Panel de administración](docs/capturas/panel-admin.png)
 
+**Panel del socio**
+
+![Panel del socio](docs/capturas/panel-socio.png)
+
 **Pago de cuota con Mercado Pago**
 
 ![Pago de cuota](docs/capturas/pago.png)
@@ -25,6 +29,14 @@ Sistema de gestión de la **Cámara de Pequeñas y Medianas Empresas de Formosa 
 **Constancia**
 
 ![Constancia](docs/capturas/constancia.png)
+
+### Documentos de ejemplo
+
+PDFs obtenidos durante las pruebas, todos con datos ficticios:
+
+- [Constancia de pago](docs/constancia/constancia-pago-2026-11.pdf), generada por el backend al acreditar una cuota.
+- [Certificado de asistencia](docs/constancia/certificado-prueba.pdf), emitido a los inscriptos de una capacitación.
+- [Comprobante de Mercado Pago](docs/constancia/receipt.pdf), de un pago en el entorno de pruebas (sandbox).
 
 ## Tecnologías
 
@@ -147,8 +159,8 @@ El sistema se desarrolló para la Cámara de Pequeñas y Medianas Empresas de Fo
 | Integrante | Rol |
 |---|---|
 | [Anahí Pérez](https://github.com/Anita155-DSM) | Backend y base de datos |
-| Eric Fariña | Frontend |
-| Kiara Jarzinski | Frontend |
+| [Eric Fariña](https://github.com/developeric) | Frontend |
+| [Kiara Jarzinski](https://github.com/kiarajarzinski) | Frontend |
 
 ## Documentación adicional
 
