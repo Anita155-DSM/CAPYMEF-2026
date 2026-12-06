@@ -32,11 +32,10 @@ Sistema de gestión de la **Cámara de Pequeñas y Medianas Empresas de Formosa 
 
 ### Documentos de ejemplo
 
-PDFs obtenidos durante las pruebas, todos con datos ficticios:
+PDFs generados por el sistema durante las pruebas, con datos ficticios:
 
 - [Constancia de pago](docs/constancia/constancia-pago-2026-11.pdf), generada por el backend al acreditar una cuota.
-- [Certificado de asistencia](docs/constancia/certificado-prueba.pdf), emitido a los inscriptos de una capacitación.
-- [Comprobante de Mercado Pago](docs/constancia/receipt.pdf), de un pago en el entorno de pruebas (sandbox).
+- [Certificado de asistencia](docs/constancia/certificado-socio_activo.pdf), emitido a los inscriptos de una capacitación.
 
 ## Tecnologías
 
